@@ -2,6 +2,14 @@
 
 Explainable maintenance decision support for industrial operations
 
+## Quick Links
+
+- [Architecture](docs/architecture.md)
+- [BridgeOps Alignment](docs/bridgeops_alignment.md)
+- [Demo Runbook](docs/demo-runbook.md)
+- [Model Reference](docs/model_reference.md)
+- [Screenshot Plan](docs/images/README.md)
+
 ## 1. Executive Summary
 
 Predictive Maintenance Decision Intelligence upgrades predictive analytics into practical, explainable maintenance decision support.
@@ -10,11 +18,29 @@ The project combines health-state modeling, failure-risk estimation, recommendat
 
 ## 2. BridgeOps Intelligence Layer
 
-This repository is positioned as the BridgeOps Intelligence Layer between:
+This repository is positioned as the BridgeOps Intelligence Layer in the BridgeOps chain:
+
+- Data -> Knowledge -> Intelligence -> Automation
+
+It is intentionally scoped to the Intelligence layer and does not claim to be a full automation platform.
+
+It sits between:
 
 - Data Layer outputs (signals and operating context)
 - Knowledge Layer context (maintenance intent and domain practices)
 - Future Automation Layer execution pathways
+
+The project emphasizes governance and human-in-the-loop decisions before automated downstream actions.
+
+## 2.1 Repository Purpose (Reviewer View)
+
+This repository is designed so a hiring manager, consulting client, or technical reviewer can quickly validate:
+
+- the operational problem being solved
+- the architecture and modular implementation
+- reproducible local setup and demo steps
+- explainability and economic-impact framing
+- where this work fits in a broader BridgeOps portfolio
 
 ## 3. Business Problem
 
@@ -64,6 +90,19 @@ Dashboard capabilities include:
 - recommendation rationale
 - cost impact and savings indicators
 - automation preview panel
+
+## 6.1 Screenshot Placeholders
+
+The current screenshot plan and expected capture list are documented in:
+
+- [docs/images/README.md](docs/images/README.md)
+
+Planned captures:
+
+- Asset decision view
+- Portfolio prioritization view
+- Economic impact panel
+- Automation preview panel
 
 ## 7. Health-State Model
 
@@ -131,6 +170,19 @@ python scripts/generate_demo_data.py
 python -m pytest tests/ -v
 streamlit run app/streamlit_app.py
 ```
+
+### Reviewer Demo Steps
+
+1. Generate demo data.
+2. Launch the Streamlit app.
+3. Open the portfolio view and identify top-risk assets.
+4. Open one asset and review health state, risk score, RUL, and recommendation rationale.
+5. Review economic-impact context for action prioritization.
+6. Open the automation preview and explain human-in-the-loop handoff.
+
+For a talk track and timing, use:
+
+- [docs/demo-runbook.md](docs/demo-runbook.md)
 
 ## 13. Repository Structure
 
